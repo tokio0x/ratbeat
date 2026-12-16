@@ -1,0 +1,111 @@
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<section id="title" class="scr on">
+<div class="tbar"><button class="pb" id="tBgm" data-act="bgm">♪ Music On</button><button class="pb ic" data-act="gear" aria-label="Settings">⚙</button></div>
+<div class="tmain">
+<div class="trat"><canvas class="r3" id="heroRat" width="440" height="440" data-mood="idle" aria-label="Your rat"></canvas></div>
+<div class="tside">
+<h1 class="logo ol">RATBEAT</h1>
+<p class="tag">A rat-radio rhythm game</p>
+<div class="hello">Hi, <b id="tName">Pip</b>!</div>
+<div class="tbtn"><button class="pb acc big" id="tPlay">▶ Play</button><button class="pb big" id="tDress">👕 Dress up</button></div>
+<p class="hint" id="tHint">Enter: play · D: dress up · B: music</p>
+<p class="hint snd1" id="tSnd">🔊 Tap anywhere for sound</p>
+</div>
+</div>
+<p class="size" id="size"></p>
+</section>
+
+<section id="boot" class="scr">
+<div class="bbox paper">
+<h2>Welcome to the mesh!</h2>
+<p class="keys">Pick a name and a rat. You can change both later in Dress up.</p>
+<div class="namein"><input id="bName" maxlength="12" placeholder="Your name" aria-label="Your name" autocomplete="off" spellcheck="false"><button class="pb" id="bRand" aria-label="Random name">🎲</button></div>
+<div class="chars" id="bChars"></div>
+<div><button class="pb acc big" id="bGo">Let's go! ▶</button></div>
+</div>
+</section>
+
+<section id="dress" class="scr">
+<header class="hbar"><button class="pb ic" id="dBack" aria-label="Back">◀</button><h2 class="ol">Dress up</h2><span class="sp"></span><button class="pb" id="dRand" aria-label="Random">🎲<span class="tx"> Random</span></button><button class="pb" id="dReset" aria-label="Reset">↺<span class="tx"> Reset</span></button><button class="pb acc" id="dDone">Done</button></header>
+<div class="dmain">
+<div class="dwrap">
+<div class="ipanel"><div class="iphead"><b id="iCat">Rat</b><span id="iItem"></span></div><div class="ifur" id="oFur"></div><div class="igrid" id="iGrid"></div></div>
+<nav class="itabs" id="iTabs" aria-label="Category"></nav>
+</div>
+<div class="dstage"><div class="nrow dname"><input id="nameIn" maxlength="12" aria-label="Your name" autocomplete="off" spellcheck="false"></div><canvas class="r3" id="dRat" width="420" height="420" data-mood="happy" aria-label="Your rat, drag to spin"></canvas><p class="hint">Drag to spin · ←→ item · ↑↓ category</p></div>
+</div>
+</section>
+
+<section id="select" class="scr">
+<header class="sbar">
+<button class="pb ic" id="sBack" aria-label="Back to title">◀</button>
+<div class="tabs" role="tablist"><button class="tab on" data-tab="lib">♫ Library</button><button class="tab" data-tab="fav">★ Favorites</button></div>
+<label class="search"><span aria-hidden="true">⌕</span><input id="q" placeholder="Search songs" autocomplete="off" spellcheck="false"></label>
+<span class="sp"></span>
+<button class="pb" id="sSort">⇅ Level</button>
+<button class="pb" id="sBgm" data-act="bgm">♪ Preview On</button>
+<button class="pb ic" data-act="gear" aria-label="Settings">⚙</button>
+</header>
+<div class="smain">
+<nav class="cats" id="cats"></nav>
+<div class="center">
+<div class="ghead"><button class="gArr" id="gPrev" aria-label="Previous genre">‹</button><div class="gname ol" id="gName">All</div><button class="gArr" id="gNext" aria-label="Next genre">›</button></div>
+<div class="list" id="list"></div>
+</div>
+<aside class="side">
+<div class="bub" id="say"></div>
+<canvas class="r3 bigRat" id="sRat" width="360" height="360" data-mood="idle" aria-label="Your rat"></canvas>
+<div class="pbar"><button class="plate" id="sPlate"></button><button class="pb cust" id="sCustom">👕 Custom</button></div>
+<div class="hs paper"><h3>High score</h3><div id="hs"></div></div>
+</aside>
+</div>
+<footer class="fbar"><span><kbd>Esc</kbd>Back</span><span><kbd>↑↓</kbd>Song</span><span><kbd>←→</kbd>Category</span><span><kbd>F</kbd>Favorite</span><span><kbd>S</kbd>Sort</span><span><kbd>C</kbd>Custom</span><span class="r"><kbd>Enter</kbd>Select ➜</span></footer>
+</section>
+
+<section id="diffp" class="scr ov">
+<div class="dbox paper">
+<div class="dtitle"><img id="dpArt" alt=""><div><small id="dpSub"></small><b id="dpTitle"></b></div></div>
+<div class="dbody">
+<div class="dleft">
+<div class="dtop"><button class="dback" id="dpBack">↰ Back</button><button class="rb" data-act="gear" aria-label="Settings" title="Settings">⚙</button><button class="rb" id="dpFav" aria-label="Favorite" title="Favorite">★</button></div>
+<div class="dcard"><canvas class="r3" id="dpRat" width="300" height="300" data-mood="happy" aria-label="Your rat"></canvas><div class="plate" id="dpName"></div></div>
+<div class="rec"><h4>Play record</h4><div id="dpRec"></div></div>
+</div>
+<div class="dcards" id="dpCards"></div>
+</div>
+<div class="drow"><button class="pb big dauto" id="dpAuto" aria-pressed="false" title="Auto play (A): listen to the song played perfectly. Scores are not saved.">🤖 Auto</button><button class="pb gold big dgo" id="dpGo">Start ▶</button></div>
+</div>
+</section>
+
+<section id="settings" class="scr ov">
+<div class="stg paper"><h2>Settings</h2>
+<div class="sgrid" id="sgrid"></div>
+<p class="keys">Play keys: D F J K · Esc: pause</p>
+<p class="lic">Ratbeat · MIT License · Songs are public domain, synthesized live · Font: Rounded M+ (M+ FONTS License)</p>
+<div class="sbtns"><button class="pb acc big" id="sDone">Done</button></div></div>
+</section>
+
+<section id="play" class="scr"><canvas id="cv"></canvas><button class="pz" id="pzBtn" aria-label="Pause">❚❚</button>
+<div id="pause" hidden><div class="stg paper"><h2>Paused</h2><div class="sgrid" id="pgrid"></div>
+<div class="sbtns"><button class="pb acc big" id="pResume">▶ Resume</button><button class="pb big" id="pRetry">↺ Retry</button><button class="pb big" id="pMenu">Back to menu</button></div></div></div>
+</section>
+
+<section id="result" class="scr">
+<canvas id="conf"></canvas><canvas id="rDance" hidden></canvas>
+<div class="res paper">
+<div class="rl"><div class="rank-l ol" id="rRank">S</div><div id="rClear"></div><div class="rpip"><canvas class="r3" id="rPip" width="320" height="320" data-mood="idle" aria-label="Your rat"></canvas><div class="bub" id="rSay"></div></div></div>
+<div><p id="rSong"></p><div><span class="score" id="rScore">0</span><span class="new" id="rNew" hidden>New record</span></div>
+<table class="jt"><tbody>
+<tr><td style="color:#d9a400">Perfect</td><td id="jP"></td></tr>
+<tr><td style="color:#1aa7c9">Great</td><td id="jGr"></td></tr>
+<tr><td style="color:#e85a86">Good</td><td id="jGd"></td></tr>
+<tr><td style="color:#6f7fa8">Miss</td><td id="jM"></td></tr>
+<tr><td>Max combo</td><td id="jC"></td></tr>
+<tr><td>Fast / Slow</td><td id="jFS"></td></tr>
+</tbody></table>
+<div class="btns"><button class="pb acc big" id="rBack">Song select</button><button class="pb big" id="rRetry">↺ Retry</button></div><p class="skip" id="rSkip">Tap or press any key to skip</p></div>
+</div>
+</section>
+
+<div id="wipe"><span>Connecting…</span></div>
