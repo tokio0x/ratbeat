@@ -4,7 +4,8 @@
 
 ![Ratbeat](media/thumbnail.png)
 
-▶ **Play:** open [`index.html`](index.html) in a browser (no install, no server, works offline).
+▶ **Play in your browser: https://tokio0x.github.io/ratbeat/**
+(or download [`index.html`](index.html) and open it — no install, no server, works offline)
 🎬 **Trailer:** [media/ratbeat-promo.mp4](media/ratbeat-promo.mp4) (30 s)
 
 ## Features
