@@ -1458,6 +1458,7 @@ const WIN=[.045,.09,.14],JC={P:'#ffd23f',Gr:'#5fe3ff',Gd:'#ff7aa2',M:'#8090b8'},
 const FONT='RM,"Avenir Next","Hiragino Sans","Arial Rounded MT Bold",system-ui,sans-serif';
 const touch=matchMedia('(pointer:coarse)').matches;
 const latency=()=>off/1000+(ac.outputLatency||ac.baseLatency||0);
+const BUBS=['Nice!','Keep going!','Squeak!','So good!','On fire!','Wow!'];
 function geo(){const land=W>=H*1.1,jy=land?H-Math.max(H*.17,72):H*.8,hy=H*(land?.2:.26),fw=Math.min(land?Math.min(W*.58,H*1.25):W-16,780);return{land,jy,hy,fw,cx:W/2,K:3.4}}
 function prj(g,X,z){const s=1/(1+g.K*z),s1=1/(1+g.K);return[g.cx+X*g.fw/2*s,g.jy-(g.jy-g.hy)*(1-s)/(1-s1),s]}
 function quad(g,x0,x1,z0,z1){const a=prj(g,x0,z0),b=prj(g,x1,z0),c=prj(g,x1,z1),d=prj(g,x0,z1);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.lineTo(c[0],c[1]);cx.lineTo(d[0],d[1]);cx.closePath()}
@@ -1496,7 +1497,7 @@ const nowT=()=>(G.paused?G.pa:ac.currentTime)-G.t0-G.lat;
 function mark(n,gr,dt,tail){
   const g=G;if(tail){n.tj=gr;n.done=1}else{n.j=gr;if(!n.e)n.done=1}g.cnt[gr]++;
   if(gr=='M'){g.combo=0;g.gauge=Math.max(0,g.gauge-6);g.mf[n.l]=performance.now()}
-  else{g.combo++;g.ct=performance.now();if(g.combo%50==0){g.ms={t:g.ct,n:g.combo};if(ac)[0,.07,.14].forEach((s,i)=>tone(ac.currentTime+s,88+[0,4,7][i],.18,g.bus.sfx,{w:'square',v:.09,cut:7000}))}g.max=Math.max(g.max,g.combo);g.pts+=gr=='P'?1:gr=='Gr'?.7:.3;g.gauge=Math.min(100,g.gauge+(gr=='P'?2:gr=='Gr'?1.4:.4));if(gr!='P')dt<0?g.fast++:g.slow++;g.fx.push({t:performance.now(),l:n.l,c:JC[gr]})}
+  else{g.combo++;g.ct=performance.now();if(g.combo%10==0)g.bub={t:g.ct,n:g.combo,s:g.auto?'Beep boop!':g.combo%50==0?'Amazing! 🎉':BUBS[(g.combo/10)%BUBS.length]};if(g.combo%50==0){g.ms={t:g.ct,n:g.combo};if(ac)[0,.07,.14].forEach((s,i)=>tone(ac.currentTime+s,88+[0,4,7][i],.18,g.bus.sfx,{w:'square',v:.09,cut:7000}))}g.max=Math.max(g.max,g.combo);g.pts+=gr=='P'?1:gr=='Gr'?.7:.3;g.gauge=Math.min(100,g.gauge+(gr=='P'?2:gr=='Gr'?1.4:.4));if(gr!='P')dt<0?g.fast++:g.slow++;g.fx.push({t:performance.now(),l:n.l,c:JC[gr]})}
   g.lj={g:gr,t:performance.now(),fs:gr=='P'||gr=='M'?'':dt<0?'FAST':'SLOW'};
 }
 function press(L){
@@ -1583,8 +1584,8 @@ function frame(){
   const side=gm.land?(W-gm.fw)/2:0;
   if(R3){if(!(pn-g.rT<33)){g.rT=pn;const mood=g.lj&&g.lj.g=='M'&&pn-g.lj.t<700?'sad':g.combo>=10?'happy':'idle',hop=g.hopT?Math.max(0,1-(pn-g.hopT)/220):0,o=Object.assign(pose(mood,pn/1000),g.ulook);o.B=(tj>0?(1-ph)*(1-ph)*.12:0)+hop*.3;o.A=.3-.3*beat;
       const sx=SPR.me.getContext('2d');sx.clearRect(0,0,200,200);R3.put(sx,o,200,0,0)}
-    if(gm.land&&side>110){const sz=Math.min(side*.95,H*.5);cx.drawImage(SPR.me,side/2-sz/2-side*.06,gm.jy-sz*.92,sz,sz)}
-    else{const sz=Math.min(W*.24,110);cx.drawImage(SPR.me,W-sz-4,88,sz,sz)}}
+    if(gm.land&&side>110){const sz=Math.min(side*.92,H*.38),x=side/2-sz/2,y=gm.hy+(gm.jy-gm.hy)*.56-sz/2;cx.drawImage(SPR.me,x,y,sz,sz);g.av={x,y,sz,l:1}}
+    else{const sz=Math.min(W*.24,110);cx.drawImage(SPR.me,W-sz-4,88,sz,sz);g.av={x:W-sz-4,y:88,sz,l:0}}}
   /* HUD: title, score, a big progress track with a friend running to the cheese */
   const sc=Math.round(g.pts/g.N*1e6),p=Math.max(0,Math.min(1,tj/g.B.len));
   cx.textBaseline='top';cx.textAlign='left';cx.fillStyle='#fff';cx.font=`900 ${Math.max(15,19*u)}px ${FONT}`;cx.fillText(g.song.title,66,12);
@@ -1602,12 +1603,20 @@ function frame(){
   {const gw=Math.min(gm.fw*.8,420),gx=gm.cx-gw/2,gy=H<480?H-9:H-16,gv=g.gauge/100;rr(gx,gy,gw,9,4.5);cx.fillStyle='rgba(255,255,255,.15)';cx.fill();rr(gx,gy,Math.max(9,gw*gv),9,4.5);cx.fillStyle=g.gauge>=70?TH.edge:'#ff7aa2';cx.fill();
     if(H>=480){cx.fillStyle='rgba(255,255,255,.75)';cx.font=`800 11px ${FONT}`;cx.textAlign='left';cx.textBaseline='bottom';cx.fillText('Mesh signal '+Math.round(g.gauge)+'%',gx,gy-2)}}
   cx.textAlign='center';cx.textBaseline='middle';
-  /* combo and judgement sit beside the highway (landscape) or above it (portrait), never on the notes */
-  const rc=W-(gm.cx+gm.fw/2),hs=gm.land&&rc>=120,hx=hs?W-rc/2:gm.cx-W*.22,jx=hs?hx:gm.cx+W*.1,cu=hs?Math.min(u,rc/230):Math.min(u,(gm.hy-58)/110),
-    my=hs?gm.hy+(gm.jy-gm.hy)*.36:Math.max(64,gm.hy*.62),jyy=hs?my+Math.max(70,110*cu):my;
-  if(g.combo>=2){cx.globalAlpha=.9;cx.fillStyle='#fff';cx.font=`900 ${Math.max(30,70*cu)*(1+beat*.06+.2*Math.max(0,1-(pn-g.ct)/140))}px ${FONT}`;cx.lineWidth=6;cx.strokeStyle='rgba(23,33,63,.6)';cx.strokeText(g.combo,hx,my);cx.fillText(g.combo,hx,my);cx.font=`900 13px ${FONT}`;cx.fillStyle=TH.edge;cx.fillText('COMBO',hx,my+Math.max(24,46*cu));cx.globalAlpha=1}
-  if(g.ms&&pn-g.ms.t<1200){const a=pn-g.ms.t,k=Math.min(1,a/220),s=(1-Math.exp(-6*k)*Math.cos(10*k));cx.save();cx.globalAlpha=Math.min(1,(1200-a)/250);cx.translate(hx,my-Math.max(36,74*cu)-a*.02);cx.scale(s,s);cx.font=`900 ${Math.max(18,30*cu)}px ${FONT}`;cx.lineWidth=6;cx.strokeStyle='#17213f';cx.strokeText(g.ms.n+' COMBO!',0,0);cx.fillStyle='#ffd23f';cx.fillText(g.ms.n+' COMBO!',0,0);cx.restore()}
-  if(g.lj&&pn-g.lj.t<600){const a=pn-g.lj.t,k=Math.min(1,a/160),s=1+.38*(1-k)*(1-k),sh=g.lj.g=='M'?Math.sin(a/18)*6*(1-k):0;cx.save();cx.globalAlpha=Math.min(1,(600-a)/160);cx.translate(jx+sh,jyy-k*6);cx.scale(s,s);cx.font=`900 ${Math.max(20,40*cu)}px ${FONT}`;cx.lineWidth=6;cx.strokeStyle='#17213f';cx.strokeText(JT[g.lj.g],0,0);cx.fillStyle=JC[g.lj.g];cx.fillText(JT[g.lj.g],0,0);if(g.lj.fs){cx.font=`900 14px ${FONT}`;cx.fillStyle=g.lj.fs=='FAST'?'#5fe3ff':'#ff7aa2';cx.fillText(g.lj.fs,0,-Math.max(22,34*cu))}cx.restore()}
+  /* landscape: combo above your rat, judgement below it (left column); portrait: the band above the road. Never on the notes */
+  const av=g.av||{x:0,y:gm.jy,sz:0,l:0},hs=gm.land&&av.l,hx=hs?side/2:gm.cx-W*.22,jx=hs?hx:gm.cx+W*.1,cu=hs?Math.min(u,side/230):Math.min(u,(gm.hy-58)/110),
+    bt=av.y+av.sz*.02-28*Math.max(.75,Math.min(1.25,av.sz/180)),my=hs?av.y+av.sz*.12-Math.max(40,58*cu):Math.max(64,gm.hy*.62),jyy=hs?av.y+av.sz*.97:my,jf=hs?Math.min(40*cu,side*.78/4.6):40*cu;
+  if(g.combo>=2){cx.globalAlpha=.9;cx.fillStyle='#fff';cx.font=`900 ${Math.max(30,(hs?84:70)*cu)*(1+beat*.06+.2*Math.max(0,1-(pn-g.ct)/140))}px ${FONT}`;cx.lineWidth=6;cx.strokeStyle='rgba(23,33,63,.6)';cx.strokeText(g.combo,hx,my);cx.fillText(g.combo,hx,my);cx.font=`900 13px ${FONT}`;cx.fillStyle=TH.edge;cx.fillText('COMBO',hx,my+Math.max(22,42*cu));cx.globalAlpha=1}
+  if(g.bub&&pn-g.bub.t<1400&&av.sz){const a=pn-g.bub.t,k=Math.min(1,a/180),sc=1+1.6*Math.pow(k-1,3)+.6*Math.pow(k-1,2),bs=Math.max(.75,Math.min(1.25,av.sz/180));
+    const l1=g.bub.n+' combo!',l2=g.bub.s;cx.font=`900 ${Math.round(19*bs)}px ${FONT}`;const w1=cx.measureText(l1).width;cx.font=`800 ${Math.round(14*bs)}px ${FONT}`;const w=Math.max(w1,cx.measureText(l2).width)+26*bs,h=48*bs;
+    /* landscape: beside the rat's head, tail pointing left at it; portrait: under the rat, tail pointing up */
+    cx.save();cx.globalAlpha=Math.min(1,(1400-a)/250);
+    if(av.l){cx.translate(av.x+av.sz*.74,av.y+av.sz*.3);cx.scale(sc,sc);cx.translate(w/2+10*bs,0)}else{cx.translate(av.x+av.sz*.45,av.y+av.sz+30*bs);cx.scale(sc,sc)}
+    cx.fillStyle='#fff';cx.strokeStyle='#17213f';cx.lineWidth=3;cx.beginPath();cx.roundRect(-w/2,-h/2,w,h,h/2.4);
+    if(av.l){cx.moveTo(-w/2,-7*bs);cx.lineTo(-w/2-12*bs,8*bs);cx.lineTo(-w/2,6*bs)}else{cx.moveTo(-8*bs,-h/2);cx.lineTo(4*bs,-h/2-13*bs);cx.lineTo(10*bs,-h/2)}
+    cx.fill();cx.stroke();cx.fillStyle='#fff';if(av.l)cx.fillRect(-w/2-1,-6*bs,4,11*bs);else cx.fillRect(-7*bs,-h/2,16*bs,3);
+    cx.textAlign='center';cx.textBaseline='middle';cx.font=`900 ${Math.round(19*bs)}px ${FONT}`;cx.fillStyle='#17213f';cx.fillText(l1,0,-9*bs);cx.font=`800 ${Math.round(14*bs)}px ${FONT}`;cx.fillStyle='#e5384a';cx.fillText(l2,0,12*bs);cx.restore()}
+  if(g.lj&&pn-g.lj.t<600){const a=pn-g.lj.t,k=Math.min(1,a/160),s=1+.38*(1-k)*(1-k),sh=g.lj.g=='M'?Math.sin(a/18)*6*(1-k):0;cx.save();cx.globalAlpha=Math.min(1,(600-a)/160);cx.translate(jx+sh,jyy-k*6);cx.scale(s,s);cx.font=`900 ${Math.max(18,jf)}px ${FONT}`;cx.lineWidth=6;cx.strokeStyle='#17213f';cx.strokeText(JT[g.lj.g],0,0);cx.fillStyle=JC[g.lj.g];cx.fillText(JT[g.lj.g],0,0);if(g.lj.fs){cx.font=`900 14px ${FONT}`;cx.fillStyle=g.lj.fs=='FAST'?'#5fe3ff':'#ff7aa2';cx.fillText(g.lj.fs,0,-Math.max(22,34*cu))}cx.restore()}
   const big=(txt,c)=>{cx.font=`900 ${Math.max(44,84*u)}px ${FONT}`;cx.lineWidth=10;cx.strokeStyle='#17213f';cx.strokeText(txt,gm.cx,H*.42);cx.fillStyle=c;cx.fillText(txt,gm.cx,H*.42)};
   if(g.cd){const k=3-Math.floor((pn-g.cd)/500);if(k>0)big(String(k),'#fff')}
   else if(g.paused){}
